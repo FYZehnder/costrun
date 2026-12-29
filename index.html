@@ -277,6 +277,14 @@ body.wide .r-side .best { margin: .3em 0 0; }
 @media (prefers-reduced-motion: reduce) { .bigstars i.on { animation: none; } }
 @media (prefers-reduced-motion: reduce) { #toast, .batt i, .heat i { transition: none; } .ecard { animation: none; } .rot-phone { animation: none; } }
 </style>
+<script>
+// anonymous visit counting (GoatCounter, no cookies), only on the public page
+const track = name => { try { window.goatcounter?.count?.({ path: 'costrun-' + name, title: 'Costrun: ' + name, event: true }); } catch (e) {} };
+if (location.hostname === 'fyzehnder.github.io') {
+  window.goatcounter = { path: '/costrun/' };
+  const s = document.createElement('script'); s.async = true; s.dataset.goatcounter = 'https://fyzehnder.goatcounter.com/count'; s.src = 'https://gc.zgo.at/count.js'; document.head.append(s);
+}
+</script>
 </head>
 <body>
 <div id="app">
@@ -2580,7 +2588,9 @@ function playerInput(R, dt) {
 
 // ---------- game state ----------
 const G = { cardT: 0, state: 'title', R: null, last: 0, toastT: 0, toastKey: null, shown: {}, bot: null, hudT: 0, endT: 0, ghostDone: null };
+let played = false;
 function startGame() {
+  track(played ? 'again' : 'start'); played = true;
   Sound.init(); goFullscreen();
   G.R = newRun(); G.R.flashT = 0; G.R.plugT = 0.8; G.R.plugged = true;
   G.state = 'play'; G.shown = {}; G.endT = 0; G.ghostDone = null; G.frontSx = null; PARTS.length = 0; Music.start();
@@ -2794,7 +2804,7 @@ function result(R) {
 }
 function showResult() {
   if (G.state === 'result') return;
-  G.state = 'result';
+  G.state = 'result'; track('finish');
   const R = G.R, X = result(R);
   const newBest = Scores.submit(Math.round(X.save100 * 100) / 100);
   $('r-title').textContent = t('r_title'); $('r-route').textContent = t('r_route');

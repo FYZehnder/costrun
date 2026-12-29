@@ -19,6 +19,10 @@ Retro on purpose: the pixel art is a nod to the C64 side-scrollers of the 1980s,
 
 Consumption, energy prices, and fuel costs are simplified assumptions for a game, chosen to be realistic for Switzerland. They are for illustration only and are not an offer or a quote.
 
+## Visit counting
+
+Visits and plays are counted with GoatCounter: totals only, no cookies, no personal data.
+
 ## Credits
 
 - Concept, story, and design: Yannick Zehnder
