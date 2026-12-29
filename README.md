@@ -9,7 +9,11 @@ A short browser game: drive an electric truck through a 200 km working day and b
 - Go: right arrow, D, up arrow, or Space. Let go and the motor recuperates gently.
 - Brake: left arrow, A, or down arrow. Braking on the motor sends energy back into the battery; brake too late and the truck has to stop hard on its discs, and that energy is lost as heat.
 - On a phone, turn it sideways: brake pedal on the left, go pedal on the right.
-- One run takes about 95 seconds. At the depot, the receipt shows your energy cost per 100 km against the diesel truck and up to three stars: efficient, recuperation pro, and clean driving.
+- One run takes about two minutes. At the depot, the receipt shows your energy cost per 100 km against the diesel truck and up to three stars: efficient, recuperation pro, and clean driving.
+
+## Style
+
+Retro on purpose: the pixel art is a nod to the C64 side-scrollers of the 1980s, like Wonder Boy. A familiar style makes it easy to start playing, and it stands out among glossy 3D.
 
 ## About the figures
 
